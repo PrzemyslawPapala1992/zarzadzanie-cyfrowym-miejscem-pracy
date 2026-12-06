@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista To-Do | Projekt Zespołowy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Zadania zespołu</h1>
+        
+        <!-- Formularz dodawania zadania -->
+        <form id="todo-form" class="todo-form">
+            <label for="task-input" class="sr-only">Nowe zadanie</label>
+            <input 
+                type="text" 
+                id="task-input" 
+                placeholder="Wpisz nowe zadanie..." 
+                required 
+                aria-label="Wpisz tekst nowego zadania"
+            >
+            <button type="submit" class="btn-primary">Dodaj</button>
+        </form>
+
+        <!-- Lista zadań (aria-live informuje czytniki ekranu o zmianach) -->
+        <ul id="todo-list" class="todo-list" aria-live="polite">
+            <!-- Przykładowe zadanie wstawione na sztywno dla podglądu -->
+            <li class="todo-item">
+                <span class="task-text">Zaprojektować interfejs</span>
+                <button class="btn-delete" aria-label="Usuń zadanie Zaprojektować interfejs">Usuń</button>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>
