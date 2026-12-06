@@ -3,34 +3,66 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
   <title>Lista zadań</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main class="app">
-    <h1>Lista zadań</h1>
+    <header class="app-header">
+      <div>
+        <p id="today" class="today"></p>
+        <h1>Moje zadania</h1>
+      </div>
+      <div class="progress-ring" id="progress-ring" aria-hidden="true">
+        <svg viewBox="0 0 36 36">
+          <circle class="ring-bg" cx="18" cy="18" r="15.5"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="18" cy="18" r="15.5"></circle>
+        </svg>
+        <span id="progress-percent">0%</span>
+      </div>
+    </header>
+
+    <p id="progress-text" class="progress-text"></p>
 
     <form id="todo-form" class="todo-form">
+      <label for="todo-input" class="visually-hidden">Nowe zadanie</label>
       <input
         id="todo-input"
         type="text"
-        placeholder="Co jest do zrobienia?"
+        placeholder="Dodaj nowe zadanie…"
         maxlength="200"
         autocomplete="off"
         required
       >
-      <button type="submit">Dodaj</button>
+      <button type="submit" aria-label="Dodaj zadanie">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Dodaj</span>
+      </button>
     </form>
 
-    <div class="filters" role="group" aria-label="Filtr zadań">
-      <button type="button" class="filter active" data-filter="all">Wszystkie</button>
-      <button type="button" class="filter" data-filter="active">Do zrobienia</button>
-      <button type="button" class="filter" data-filter="done">Zrobione</button>
-    </div>
+    <nav class="filters" aria-label="Filtr zadań">
+      <button type="button" class="filter active" data-filter="all">
+        Wszystkie <span class="badge" id="count-all">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="active">
+        Do zrobienia <span class="badge" id="count-active">0</span>
+      </button>
+      <button type="button" class="filter" data-filter="done">
+        Zrobione <span class="badge" id="count-done">0</span>
+      </button>
+    </nav>
 
     <ul id="todo-list" class="todo-list"></ul>
 
-    <p id="empty" class="empty">Brak zadań.</p>
+    <div id="empty" class="empty">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="12" y="8" width="40" height="48" rx="6"/>
+        <path d="M22 24h20M22 34h20M22 44h12"/>
+      </svg>
+      <p id="empty-title" class="empty-title">Brak zadań</p>
+      <p id="empty-text" class="empty-text">Dodaj pierwsze zadanie powyżej.</p>
+    </div>
 
     <footer class="summary">
       <span id="counter"></span>
