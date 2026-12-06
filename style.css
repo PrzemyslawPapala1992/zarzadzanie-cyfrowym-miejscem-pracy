@@ -246,6 +246,30 @@ input:focus-visible {
   border-radius: 8px;
 }
 
+/* Eksport i import */
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.secondary {
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 0.9rem;
+  color: #4338ca;
+  background: #ffffff;
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.secondary:hover {
+  background: #eef2ff;
+}
+
 /* Komunikaty (błędy zapisu, import i eksport) */
 .message {
   margin: 16px 0 0;

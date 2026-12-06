@@ -15,6 +15,12 @@ const counter = document.getElementById("counter");
 const clearDoneBtn = document.getElementById("clear-done");
 const filterButtons = document.querySelectorAll(".filter");
 const message = document.getElementById("message");
+const exportBtn = document.getElementById("export-btn");
+const importBtn = document.getElementById("import-btn");
+const importFile = document.getElementById("import-file");
+
+const EXPORT_FORMAT = "lista-zadan";
+const EXPORT_VERSION = 1;
 
 // ===== Stan aplikacji =====
 
@@ -147,6 +153,84 @@ function visibleTodos() {
   return todos;
 }
 
+// ===== Eksport i import JSON =====
+
+// odmiana: 1 zadanie, 2–4 zadania, 5+ zadań (12–14 też „zadań”)
+function plural(n) {
+  if (n === 1) return "zadanie";
+  const lastDigit = n % 10;
+  const lastTwo = n % 100;
+  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14)) return "zadania";
+  return "zadań";
+}
+
+function exportTodos() {
+  const data = {
+    format: EXPORT_FORMAT,
+    version: EXPORT_VERSION,
+    exportedAt: new Date().toISOString(),
+    todos,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `lista-zadan-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  showMessage(`Wyeksportowano ${todos.length} ${plural(todos.length)}.`, "success");
+}
+
+// Zamienia treść pliku na listę zadań. Przyjmuje plik z eksportu albo samą tablicę zadań.
+// Przy złym pliku rzuca błąd z komunikatem dla użytkownika.
+function parseImport(json) {
+  let data;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    throw new Error("To nie jest poprawny plik JSON.");
+  }
+
+  const raw = Array.isArray(data) ? data : data && data.todos;
+  if (!Array.isArray(raw)) {
+    throw new Error("W pliku nie ma listy zadań.");
+  }
+
+  const imported = normalizeTodos(raw);
+  if (imported.length === 0) {
+    throw new Error("Plik nie zawiera żadnych poprawnych zadań.");
+  }
+
+  return { imported, skipped: raw.length - imported.length };
+}
+
+async function importTodos(file) {
+  try {
+    const { imported, skipped } = parseImport(await file.text());
+
+    if (todos.length > 0) {
+      const ok = confirm(
+        `Zastąpić obecną listę (${todos.length} ${plural(todos.length)}) ` +
+          `zadaniami z pliku (${imported.length})?`
+      );
+      if (!ok) return;
+    }
+
+    todos = imported;
+    persist();
+
+    let text = `Zaimportowano ${imported.length} ${plural(imported.length)}.`;
+    if (skipped > 0) text += ` Pominięto błędne: ${skipped}.`;
+    showMessage(text, "success");
+  } catch (err) {
+    showMessage(err.message, "error");
+  }
+}
+
 // ===== Widok =====
 
 function showMessage(text, type = "info") {
@@ -248,6 +332,16 @@ filterButtons.forEach((btn) => {
     filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
     render();
   });
+});
+
+exportBtn.addEventListener("click", exportTodos);
+
+importBtn.addEventListener("click", () => importFile.click());
+
+importFile.addEventListener("change", async () => {
+  const file = importFile.files[0];
+  if (file) await importTodos(file);
+  importFile.value = ""; // pozwala wczytać ten sam plik jeszcze raz
 });
 
 // zmiana w innej karcie z tą samą aplikacją: wczytaj dane na nowo
