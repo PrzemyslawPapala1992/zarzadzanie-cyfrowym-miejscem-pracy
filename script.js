@@ -2,7 +2,7 @@
 // Kod jest podzielony na warstwy: dane (model i localStorage), logika (operacje na zadaniach),
 // widok (rysowanie listy) i zdarzenia. Opis w docs/architektura.md.
 
-const STORAGE_KEY = "todos";
+const STORAGE_KEY = "lista-zadan";
 const MAX_TEXT_LENGTH = 200;
 
 // ===== Elementy strony =====
