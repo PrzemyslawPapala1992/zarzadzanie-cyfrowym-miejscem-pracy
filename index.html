@@ -9,6 +9,9 @@
 <body>
   <main class="app">
     <h1>Lista zadań</h1>
+    <p class="description">Zarządzaj swoimi codziennymi zadaniami.</p>
+
+    <label for="todo-input" class="todo-label">Nowe zadanie</label>
 
     <form id="todo-form" class="todo-form">
       <input
@@ -28,12 +31,12 @@
       <button type="button" class="filter" data-filter="done">Zrobione</button>
     </div>
 
-    <ul id="todo-list" class="todo-list"></ul>
+    <ul id="todo-list" class="todo-list" aria-label="Lista zadań"></ul>
 
-    <p id="empty" class="empty">Brak zadań.</p>
+    <p id="empty" class="empty">Brak zadań. Dodaj swoje pierwsze zadanie.</p>
 
     <footer class="summary">
-      <span id="counter"></span>
+      <span id="counter" aria-live="polite"></span>
       <button type="button" id="clear-done" class="link">Usuń zrobione</button>
     </footer>
   </main>
