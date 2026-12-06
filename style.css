@@ -204,6 +204,93 @@ input:focus-visible {
   background: var(--kolor-usun);
 }
 
+/* Edycja zadania */
+.todo-item .edit {
+  padding: 6px 10px;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--kolor-glowny);
+  background: #ffffff;
+  border: none;
+  border-radius: 8px;
+}
+
+.todo-item .edit:hover {
+  color: #ffffff;
+  background: var(--kolor-glowny);
+}
+
+.todo-item .text {
+  cursor: text;
+}
+
+.todo-item.editing {
+  background: #ffffff;
+  border-color: var(--kolor-glowny);
+}
+
+.todo-item.editing .edit,
+.todo-item.editing .delete {
+  display: none;
+}
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--kolor-tekstu);
+  border: 1px solid #818cf8;
+  border-radius: 8px;
+}
+
+/* Eksport i import */
+.data-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.secondary {
+  padding: 8px 14px;
+  min-height: 38px;
+  font-size: 0.9rem;
+  color: #4338ca;
+  background: #ffffff;
+  border: 1px solid var(--kolor-ramki);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.secondary:hover {
+  background: #eef2ff;
+}
+
+/* Komunikaty (błędy zapisu, import i eksport) */
+.message {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #312e81;
+  background: #eef2ff;
+  border-radius: var(--promien);
+}
+
+.message.success {
+  color: var(--kolor-zrobione);
+  background: #dcfce7;
+}
+
+.message.error {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
 .empty {
   margin: 24px 0;
   padding: 24px 12px;
