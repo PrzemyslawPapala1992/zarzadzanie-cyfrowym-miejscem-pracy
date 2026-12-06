@@ -1,0 +1,25 @@
+# Zależności
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+vendor/
+
+# Build i logi
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Konfiguracja lokalna i sekrety
+.env
+.env.*
+!.env.example
+
+# Edytory i system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
