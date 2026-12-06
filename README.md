@@ -1,10 +1,10 @@
-# Nazwa projektu (do uzupełnienia)
+# Lista zadań (TODO)
 
 Projekt zespołowy z laboratorium GitHub, przedmiot: Zarządzanie cyfrowym miejscem pracy.
 
 ## Opis
 
-Krótki opis aplikacji: do czego służy i dla kogo (2–3 zdania). Do uzupełnienia po wyborze tematu.
+Prosta aplikacja webowa: lista zadań z dodawaniem, odhaczaniem, usuwaniem i filtrami. Działa w całości w przeglądarce, dane są zapisywane w `localStorage`. Projekt jest prototypem demonstracyjnym, a głównym celem laboratorium jest praca zespołowa w GitHubie (Issues, gałęzie, pull requesty, review).
 
 ## Zespół i role
 
@@ -17,25 +17,27 @@ Krótki opis aplikacji: do czego służy i dla kogo (2–3 zdania). Do uzupełni
 
 ## Technologie
 
-- Frontend: do uzupełnienia
-- Backend: do uzupełnienia
-- Testy i CI: do uzupełnienia
+- HTML, CSS, JavaScript (bez frameworka, bez backendu i bazy danych)
+- Dane: `localStorage` w przeglądarce
+- CI: GitHub Actions
 
 ## Uruchomienie
 
 ```bash
 git clone https://github.com/PrzemyslawPapala1992/zarzadzanie-cyfrowym-miejscem-pracy.git
 cd zarzadzanie-cyfrowym-miejscem-pracy
-# kolejne kroki (instalacja zależności, start serwera) do uzupełnienia
 ```
+
+Następnie otwórz plik `index.html` w przeglądarce. Nie jest potrzebna instalacja ani serwer.
 
 ## Struktura repozytorium
 
 ```
-frontend/   interfejs użytkownika
-backend/    serwer i logika aplikacji
-docs/       dokumentacja, projekt UI, testy
-.github/    konfiguracja CI
+index.html        struktura strony
+style.css         wygląd aplikacji
+script.js         logika i zapis w localStorage
+docs/             dokumentacja, projekt UI, testy
+.github/          konfiguracja CI
 ```
 
 ## Zasady pracy
